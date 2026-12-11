@@ -491,7 +491,8 @@
                 color: gray;
                 cursor: pointer;
                 text-align: center;
-                opacity: 0.6;
+                /* 80% transparent so the handle stops covering page content. */
+                opacity: 0.2;
                 transition: opacity 0.3s ease-in-out;
             }
             
@@ -708,12 +709,14 @@
                 -webkit-backdrop-filter:blur(18px) !important; backdrop-filter:blur(18px) !important;
                 color:#555 !important; font-size:12px !important; font-family:inherit !important; font-variant:normal !important;
                 font-weight:600 !important; letter-spacing:0 !important; writing-mode:vertical-rl !important; transform:none !important;
-                opacity:1 !important; cursor:pointer !important; user-select:none !important;
+                /* Idle at 20% opacity (80% transparent): the handle sits over the page
+                   and must not hide the content underneath it. */
+                opacity:.2 !important; cursor:pointer !important; user-select:none !important;
                 z-index:5 !important;
                 box-shadow:0 0 6px rgba(0, 0, 0,0.65) !important;
-                transition:background 180ms ease,border-color 180ms ease !important;
+                transition:background 180ms ease,border-color 180ms ease,opacity 140ms ease !important;
             }
-            #smarttoc.octotree-edge .handle:hover { background:#fff !important; border-color:rgba(0,0,0,.22) !important; }
+            #smarttoc.octotree-edge .handle:hover { opacity:1 !important; background:#fff !important; border-color:rgba(0,0,0,.22) !important; }
             #smarttoc.octotree-edge .handle .handle-chevron { display:block !important; font-size:20px !important; line-height:1 !important; font-weight:400 !important; color:#555 !important; }
             #smarttoc.octotree-edge .handle .handle-label { display:block !important; color:#777 !important; font-size:11px !important; line-height:1 !important; font-weight:650 !important; max-height:58px !important; overflow:hidden !important; flex:0 1 auto !important; pointer-events:none !important; }
             #smarttoc.octotree-edge .handle .handle-chevron { flex:0 0 auto !important; pointer-events:none !important; }
@@ -832,7 +835,7 @@
                     border-color:rgba(255,255,255,.14) !important;
                     box-shadow:0 0 8px rgba(0,0,0,.65) !important;
                 }
-                #smarttoc.octotree-edge .handle:hover { background:#333 !important; border-color:rgba(255,255,255,.24) !important; }
+                #smarttoc.octotree-edge .handle:hover { opacity:1 !important; background:#333 !important; border-color:rgba(255,255,255,.24) !important; }
                 #smarttoc.octotree-edge .handle .handle-chevron,
                 #smarttoc.octotree-edge .handle .handle-label { color:#d0d0d0 !important; }
                 }
