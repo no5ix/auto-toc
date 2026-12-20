@@ -1,0 +1,1 @@
+Temporary test file created for verifying commit and push on branch fix/first-click-delayed-scroll.
