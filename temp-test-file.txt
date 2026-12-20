@@ -1,0 +1,2 @@
+Temporary test file created on branch fix/first-click-delayed-scroll.
+This file is a test artifact and can be safely removed.
